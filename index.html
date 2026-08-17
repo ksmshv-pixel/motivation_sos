@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motivation SOS</title>
+<style>
+:root{
+  --sky:#dceff8;--blue:#8fc8e4;--deep:#3f7898;--ink:#243b49;--muted:#6d7f89;
+  --white:#fffdfb;--line:#c9e0eb;--pink:#e8a9bd;
+  --shadow:0 18px 50px rgba(57,104,127,.16),0 5px 16px rgba(57,104,127,.08);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;color:var(--ink);font-family:Arial,sans-serif;min-height:100vh;
+ background:
+ repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0,rgba(255,255,255,.28) 7px,transparent 7px,transparent 18px),
+ linear-gradient(135deg,#c9e8f4,#eaf6fa 48%,#b9ddec);
+}
+.app{max-width:1160px;margin:auto;padding:34px 20px 60px}
+.header{
+ text-align:center;padding:36px 25px 30px;margin-bottom:22px;
+ background:rgba(255,253,251,.93);border:1px solid rgba(255,255,255,.8);
+ border-radius:30px;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.header:before,.header:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(143,200,228,.17)}
+.header:before{left:-100px;top:-100px}.header:after{right:-100px;bottom:-110px}
+.brand{font-size:11px;letter-spacing:.28em;font-weight:800;color:var(--deep)}
+h1{font:500 clamp(45px,7vw,78px)/.9 Georgia,serif;margin:12px 0 10px;letter-spacing:-.045em}
+.script{font-style:italic;color:var(--deep)}
+.subtitle{max-width:650px;margin:auto;color:var(--muted);line-height:1.65;font-size:15px}
+.progress{max-width:500px;margin:23px auto 0}.barbg{height:8px;background:#e8f2f6;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#7bbbd8,#d89bb4);transition:.35s}
+.progressText{font-size:11px;color:var(--muted);margin-top:7px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.post{
+ background:rgba(255,253,251,.96);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+ padding:24px;transition:.2s
+}
+.post:hover{transform:translateY(-2px)}
+.profile{display:flex;align-items:center;gap:12px;margin-bottom:18px}.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#aed9eb,#e7b5c6);display:grid;place-items:center;font-size:22px;box-shadow:0 5px 14px rgba(80,120,140,.12)}
+.profile b{display:block;font-size:14px}.profile small{color:var(--muted)}
+.post h2{font:500 28px Georgia,serif;margin:0 0 12px}.story{font-size:15px;line-height:1.72;color:#4d5e67;margin:0 0 17px}
+.sos{display:inline-block;background:#edf7fb;color:var(--deep);padding:7px 10px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.options{display:grid;gap:9px}.option{
+ border:1px solid var(--line);background:#fff;border-radius:15px;padding:13px 14px;
+ text-align:left;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;
+ box-shadow:0 5px 14px rgba(57,104,127,.06);transition:.18s
+}.option:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(57,104,127,.10);border-color:#9dc8da}
+.option.correct{background:#edf8f1;border-color:#a8d3b5;color:#477457}.option.wrong{background:#fff1f2;border-color:#e6b0b7;color:#a35a63}
+.feedback{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:#f7fafb;color:var(--muted);font-size:12px;line-height:1.55}.feedback.show{display:block}
+.bottom{grid-column:1/-1;background:rgba(255,253,251,.96);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:25px}
+.bottom h2{font:500 30px Georgia,serif;margin:0 0 7px}.bottom p{color:var(--muted);line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0}.chip{padding:10px 13px;border-radius:99px;background:#edf7fb;border:1px solid var(--line);font-size:12px;font-weight:700;cursor:pointer}.chip.selected{background:var(--deep);color:white;border-color:var(--deep)}
+.adviceBox{display:none;margin-top:18px;padding:20px;border-radius:20px;background:linear-gradient(135deg,#f0f8fb,#fff3f6);border:1px solid var(--line)}
+.adviceBox.show{display:block}.adviceBox textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:15px;padding:14px;font:14px Arial;resize:vertical;background:white;outline:none}.adviceBox textarea:focus{border-color:#8fc8e4;box-shadow:0 0 0 4px rgba(143,200,228,.15)}
+button.primary{margin-top:12px;border:0;border-radius:14px;padding:12px 17px;background:var(--ink);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(36,59,73,.15)}
+.final{display:none;margin-top:18px;padding:18px;border-radius:18px;background:#eef8f3;border:1px solid #c9e4d4;color:#52705d;line-height:1.6}.final.show{display:block}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.bottom{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+ <div class="brand">LIFE TALK · MOTIVATION</div>
+ <h1>Motivation <span class="script">SOS</span></h1>
+ <p class="subtitle">Someone needs your advice. Read their story, choose the most useful motivation strategy, and help them get back on track.</p>
+ <div class="progress"><div class="barbg"><div class="bar" id="bar"></div></div><div class="progressText" id="progressText">0 / 4 situations solved</div></div>
+</header>
+
+<main class="layout" id="posts"></main>
+
+<section class="bottom">
+ <h2>Your advice clinic</h2>
+ <p>Choose the expressions you would actually use when giving advice.</p>
+ <div class="chips" id="chips">
+  <button class="chip">set a goal</button><button class="chip">make a plan</button><button class="chip">take small steps</button>
+  <button class="chip">build a habit</button><button class="chip">stay on track</button><button class="chip">stick to a plan</button>
+  <button class="chip">make an effort</button><button class="chip">push yourself</button><button class="chip">put it off</button>
+  <button class="chip">overcome the problem</button><button class="chip">be willing to change</button>
+ </div>
+ <button class="primary" id="writeAdvice">Write your advice ✦</button>
+ <div class="adviceBox" id="adviceBox">
+  <strong>Imagine this is your comment under the post.</strong>
+  <p style="margin:8px 0 12px">Use at least <b>two</b> expressions from the list.</p>
+  <textarea id="answer" placeholder="I think you should..."></textarea>
+  <button class="primary" id="check">Post my advice →</button>
+  <div class="final" id="final"></div>
+ </div>
+</section>
+</div>
+
+<script>
+const data=[
+ {user:'@sarahdoesntquit',name:'Sarah',emoji:'🌷',title:'I keep starting and stopping',text:"I've been learning Spanish for six months, but I don't feel like I'm making progress anymore. I study for a few days and then I give up. I really want to improve, but I keep losing motivation. What should I do?",answers:[
+  ['Take small steps and build a regular habit.','Great choice. A small routine can make progress feel more realistic.',1],
+  ['Study for five hours every weekend.','That might feel overwhelming and make it harder to stay consistent.',0],
+  ['Give up for a few months and start again later.','Sarah already struggles with giving up. She needs a more sustainable plan.',0]
+ ]},
+ {user:'@mikeafterwork',name:'Mike',emoji:'☕',title:'I am always too tired',text:"I want to start going to the gym, but I'm always tired after work. I tell myself I'll go tomorrow, and then tomorrow becomes next week. I know I need to make an effort, but I don't know how to start.",answers:[
+  ['Make a realistic plan and take small steps.','Exactly. A smaller, realistic routine is easier to stick to.',1],
+  ['Push yourself to train for two hours every day.','That is a big commitment for someone who is already exhausted.',0],
+  ['Put it off until you feel completely motivated.','Motivation does not always come first. Action can help create a habit.',0]
+ ]},
+ {user:'@julia.newstart',name:'Julia',emoji:'✨',title:'My goal feels impossible',text:"I have a big goal, but it feels impossible. I want to change careers, learn new skills and find a better job. Every time I think about it, I feel overwhelmed and do nothing.",answers:[
+  ['Break the goal into smaller steps and make a plan.','Perfect. A big goal becomes less frightening when you can see the next small step.',1],
+  ['Forget the goal because it is too difficult.','A difficult goal does not mean an impossible goal.',0],
+  ['Wait until you feel confident enough to start.','Confidence can grow while you are taking action.',0]
+ ]},
+ {user:'@tomtries',name:'Tom',emoji:'📚',title:'I am scared of failing',text:"I signed up for an online course because I want to improve my English. Now I'm afraid I'll fail the final test. I keep avoiding the lessons because I don't want to feel stupid.",answers:[
+  ['Be willing to make mistakes and keep going.','Yes. Learning usually means stepping outside your comfort zone.',1],
+  ['Stop the course before you can fail.','Avoiding the challenge will not help Tom reach his goal.',0],
+  ['Wait until you know everything before taking the test.','You do not need to be perfect before you try.',0]
+ ]}
+];
+
+const posts=document.getElementById('posts');
+let solved=0;
+data.forEach((p,i)=>{
+ let card=document.createElement('article');card.className='post';
+ card.innerHTML=`<div class="profile"><div class="avatar">${p.emoji}</div><div><b>${p.user}</b><small>${p.name} · needs advice</small></div></div>
+ <span class="sos">Motivation SOS #${i+1}</span><h2>${p.title}</h2><p class="story">${p.text}</p><div class="options"></div><div class="feedback" id="fb${i}"></div>`;
+ let opt=card.querySelector('.options');
+ p.answers.forEach((a,j)=>{
+   let b=document.createElement('button');b.className='option';b.textContent=a[0];
+   b.onclick=()=>{
+     if(card.dataset.done)return;
+     if(a[2]){b.classList.add('correct');card.dataset.done='1';solved++;update();document.getElementById('fb'+i).innerHTML='✓ '+a[1];document.getElementById('fb'+i).classList.add('show')}
+     else{b.classList.add('wrong');document.getElementById('fb'+i).innerHTML='Not quite. Think about what would be realistic and sustainable for this person. Try another option.';document.getElementById('fb'+i).classList.add('show');setTimeout(()=>b.classList.remove('wrong'),700)}
+   };opt.appendChild(b);
+ });
+ posts.appendChild(card);
+});
+function update(){document.getElementById('progressText').textContent=solved+' / 4 situations solved';document.getElementById('bar').style.width=(solved/4*100)+'%'}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>c.classList.toggle('selected'));
+document.getElementById('writeAdvice').onclick=()=>document.getElementById('adviceBox').classList.add('show');
+document.getElementById('check').onclick=()=>{
+ let text=document.getElementById('answer').value.trim(), chosen=[...document.querySelectorAll('.chip.selected')].map(x=>x.textContent);
+ let final=document.getElementById('final');
+ if(!text){final.innerHTML='Write a short comment first. Try to sound like a supportive friend.';final.classList.add('show');return}
+ let hits=chosen.filter(x=>text.toLowerCase().includes(x)).length;
+ if(hits<2){final.innerHTML='Nice start! Try editing your advice so it includes at least two expressions from the vocabulary list.'}
+ else{final.innerHTML='Posted! ✦ Your advice uses '+hits+' target expression'+(hits===1?'':'s')+'. Now read it aloud as if you were replying to '+data[Math.floor(Math.random()*data.length)].user+'.'}
+ final.classList.add('show');
+};
+</script>
+</body>
+</html>
